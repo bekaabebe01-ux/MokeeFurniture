@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO & Metadata Overhaul -->
+    <title>Mokee Furniture | Modern Minimalist & Custom Spaces</title>
+    <meta name="description" content="Mokee Furniture creates bespoke, modern furniture for residential, office, and commercial spaces. Crafted with purpose and built to last.">
+    <meta property="og:title" content="Mokee Furniture — Furniture Designed for Modern Living">
+    <meta property="og:description" content="Premium architectural and custom furniture solutions for homes, offices, and commercial projects.">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts: Syne for architectural headings, Inter for clean body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS Integration with Mokee Design Tokens -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        mokee: {
+                            charcoal: '#1A1A1A',
+                            ivory: '#F9F8F6',
+                            sand: '#E6E2DD',
+                            wood: '#8C6747',
+                            terracotta: '#A65D43',
+                            muted: '#736E6A'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Syne', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Mokee Color System Design Tokens */
+        :root {
+            --mokee-charcoal: #1A1A1A;
+            --mokee-ivory: #F9F8F6;
+            --mokee-sand: #E6E2DD;
+            --mokee-wood: #8C6747;
+            --mokee-terracotta: #A65D43;
+            --mokee-muted: #736E6A;
+            
+            --bg-main: var(--mokee-ivory);
+            --text-main: var(--mokee-charcoal);
+            --nav-bg: rgba(249, 248, 246, 0.92);
+            --card-bg: rgba(230, 226, 221, 0.35);
+            --border-color: rgba(26, 26, 26, 0.1);
+        }
+
+        .dark-mode {
+            --bg-main: #121212;
+            --text-main: #F9F8F6;
+            --nav-bg: rgba(18, 18, 18, 0.92);
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Filter Pills */
+        .filter-btn {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .filter-btn.active {
+            background: var(--mokee-charcoal) !important;
+            color: var(--mokee-ivory) !important;
+            border-color: var(--mokee-charcoal);
+        }
+        
+        .dark-mode .filter-btn.active {
+            background: var(--mokee-ivory) !important;
+            color: var(--mokee-charcoal) !important;
+        }
+
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                transition: none !important;
+                transform: none !important;
+                opacity: 1 !important;
+            }
+        }
+
+        .hover-lift {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-6px);
+        }
+
+        .product-card {
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .hide-item {
+            opacity: 0;
+            transform: scale(0.95);
+            position: absolute;
+            visibility: hidden;
+            pointer-events: none;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-main); }
+        ::-webkit-scrollbar-thumb { background: var(--mokee-wood); }
+    </style>
+</head>
+<body class="antialiased font-sans">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed w-full top-0 z-50 transition-all duration-300 glass-panel">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Brand Wordmark -->
+                <div class="flex items-center cursor-pointer" onclick="navigateTo('home')">
+                    <span class="font-heading font-extrabold text-2xl tracking-[0.2em] text-mokee-charcoal dark:text-mokee-ivory uppercase">MOKEE</span>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex space-x-10">
+                    <button onclick="navigateTo('home')" class="nav-link text-xs font-bold tracking-widest uppercase hover:text-mokee-terracotta transition-colors" data-page="home">Home</button>
+                    <button onclick="navigateTo('collections')" class="nav-link text-xs font-medium tracking-widest uppercase hover:text-mokee-terracotta transition-colors" data-page="collections">Collections</button>
+                    <button onclick="scrollToSection('custom-section')" class="text-xs font-medium tracking-widest uppercase hover:text-mokee-terracotta transition-colors">Custom</button>
+                    <button onclick="scrollToSection('commercial-section')" class="text-xs font-medium tracking-widest uppercase hover:text-mokee-terracotta transition-colors">Commercial</button>
+                    <button onclick="navigateTo('about')" class="nav-link text-xs font-medium tracking-widest uppercase hover:text-mokee-terracotta transition-colors" data-page="about">About</button>
+                </nav>
+
+                <!-- Actions & CTA -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <button id="themeToggle" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors" aria-label="Toggle Theme">
+                        <i class="fas fa-moon text-sm" id="themeIcon"></i>
+                    </button>
+                    <button onclick="openQuoteModal()" class="bg-mokee-charcoal dark:bg-mokee-ivory text-mokee-ivory dark:text-mokee-charcoal px-5 py-2.5 text-xs font-bold tracking-widest uppercase hover:opacity-90 transition-opacity">
+                        Request a Quote
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center space-x-3">
+                    <button id="themeToggleMobile" class="p-2 text-sm">
+                        <i class="fas fa-moon" id="themeIconMobile"></i>
+                    </button>
+                    <button id="mobileMenuBtn" class="p-2 text-xl focus:outline-none">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation Panel -->
+        <div id="mobileMenu" class="hidden md:hidden glass-panel border-t">
+            <div class="px-6 pt-4 pb-8 space-y-4">
+                <button onclick="navigateTo('home'); toggleMobileMenu();" class="block w-full text-left font-heading text-lg tracking-wider">HOME</button>
+                <button onclick="navigateTo('collections'); toggleMobileMenu();" class="block w-full text-left font-heading text-lg tracking-wider">COLLECTIONS</button>
+                <button onclick="scrollToSection('custom-section'); toggleMobileMenu();" class="block w-full text-left font-heading text-lg tracking-wider">CUSTOM FURNITURE</button>
+                <button onclick="scrollToSection('commercial-section'); toggleMobileMenu();" class="block w-full text-left font-heading text-lg tracking-wider">OFFICE & COMMERCIAL</button>
+                <button onclick="navigateTo('about'); toggleMobileMenu();" class="block w-full text-left font-heading text-lg tracking-wider">ABOUT</button>
+                <div class="pt-4 border-t border-black/10 dark:border-white/10">
+                    <button onclick="openQuoteModal(); toggleMobileMenu();" class="w-full bg-mokee-terracotta text-white py-3 text-xs font-bold tracking-widest uppercase">
+                        Request a Quote
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- ================= HOMEPAGE ================= -->
+        <section id="home-page" class="page-view">
+            
+            <!-- Hero Section -->
+            <section class="relative min-h-[85vh] flex items-center px-6 sm:px-8 py-16">
+                <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 reveal">
+                        <span class="text-mokee-terracotta text-xs font-bold tracking-[0.2em] uppercase mb-4 block">Architectural & Bespoke Spaces</span>
+                        <h1 class="font-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.1] mb-6">
+                            Furniture Designed for Modern Living.
+                        </h1>
+                        <p class="text-base sm:text-lg text-mokee-muted mb-8 max-w-xl font-light leading-relaxed">
+                            Mokee crafts refined furniture engineered for homes, modern offices, and high-traffic commercial environments. Driven by subtle earth tones, natural materials, and precision craftsmanship.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-4">
+                            <button onclick="navigateTo('collections')" class="bg-mokee-charcoal dark:bg-mokee-ivory text-mokee-ivory dark:text-mokee-charcoal px-8 py-4 text-xs font-bold tracking-widest uppercase hover:opacity-90 transition-opacity">
+                                Explore Collection
+                            </button>
+                            <button onclick="openQuoteModal()" class="border border-mokee-charcoal dark:border-mokee-ivory px-8 py-4 text-xs font-bold tracking-widest uppercase hover:bg-mokee-charcoal hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">
+                                Request a Quote
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 reveal">
+                        <div class="relative h-[480px] rounded-sm overflow-hidden glass-panel">
+                            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1000&auto=format&fit=crop" alt="Mokee Furniture Modern Interior Concept" class="w-full h-full object-cover">
+                            <div class="absolute bottom-4 left-4 right-4 bg-black/60 backdrop-blur-md p-4 text-white text-xs">
+                                <span class="font-bold block uppercase tracking-wider mb-1">Architectural Interior Concept</span>
+                                <span class="opacity-80">Modular configuration for modern residential & workspace layouts.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Collections Section -->
+            <section id="collections-overview" class="py-20 border-t border-black/5 dark:border-white/5 px-6 sm:px-8">
+                <div class="max-w-7xl mx-auto">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal">
+                        <div>
+                            <span class="text-mokee-wood text-xs font-bold tracking-widest uppercase mb-2 block">Curated Categories</span>
+                            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight">Furnishing Every Dimension</h2>
+                        </div>
+                        <button onclick="navigateTo('collections')" class="mt-4 md:mt-0 text-xs font-bold tracking-widest uppercase text-mokee-terracotta hover:underline">View All Collections &rarr;</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Category Card 1 -->
+                        <div onclick="navigateTo('collections', 'living')" class="relative h-96 rounded-sm overflow-hidden group cursor-pointer hover-lift reveal">
+                            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=600&auto=format&fit=crop" alt="Living Room Category" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                            <div class="absolute bottom-0 p-6 text-white">
+                                <h3 class="font-heading text-2xl font-bold mb-1">Living Room</h3>
+                                <p class="text-xs text-gray-300 font-light mb-3">Modular sofas, statement lounge chairs, and refined tables.</p>
+                                <span class="text-[10px] font-bold tracking-widest uppercase text-mokee-sand">Explore Category &rarr;</span>
+                            </div>
+                        </div>
+                        <!-- Category Card 2 -->
+                        <div onclick="navigateTo('collections', 'bedroom')" class="relative h-96 rounded-sm overflow-hidden group cursor-pointer hover-lift reveal">
+                            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=600&auto=format&fit=crop" alt="Bedroom Category" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                            <div class="absolute bottom-0 p-6 text-white">
+                                <h3 class="font-heading text-2xl font-bold mb-1">Bedroom</h3>
+                                <p class="text-xs text-gray-300 font-light mb-3">Architectural bed frames and tailored bedroom storage.</p>
+                                <span class="text-[10px] font-bold tracking-widest uppercase text-mokee-sand">Explore Category &rarr;</span>
+                            </div>
+                        </div>
+                        <!-- Category Card 3 -->
+                        <div onclick="navigateTo('collections', 'office')" class="relative h-96 rounded-sm overflow-hidden group cursor-pointer hover-lift reveal">
+                            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=600&auto=format&fit=crop" alt="Office & Commercial Category" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                            <div class="absolute bottom-0 p-6 text-white">
+                                <h3 class="font-heading text-2xl font-bold mb-1">Office & Commercial</h3>
+                                <p class="text-xs text-gray-300 font-light mb-3">Executive desks, meeting tables, and ergonomic seating systems.</p>
+                                <span class="text-[10px] font-bold tracking-widest uppercase text-mokee-sand">Explore Category &rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Custom Furniture Section -->
+            <section id="custom-section" class="py-24 bg-mokee-sand/20 dark:bg-white/5 px-6 sm:px-8">
+                <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="reveal">
+                        <span class="text-mokee-terracotta text-xs font-bold tracking-widest uppercase mb-3 block">Made for Your Space</span>
+                        <h2 class="font-heading text-3xl sm:text-5xl font-extrabold mb-6 tracking-tight">Bespoke Furniture Built to Exact Precision.</h2>
+                        <p class="text-mokee-muted leading-relaxed font-light mb-6">
+                            Every space has unique structural and functional demands. Mokee collaborates with clients, interior designers, and architects to bring custom concepts to life according to your space, dimensions, material preferences, and aesthetic vision.
+                        </p>
+                        <ul class="space-y-3 text-sm font-medium mb-8">
+                            <li class="flex items-center gap-3"><i class="fas fa-check text-mokee-wood"></i> Custom dimensions and spatial adaptation</li>
+                            <li class="flex items-center gap-3"><i class="fas fa-check text-mokee-wood"></i> Selected earth tones, natural woods, and stone finishes</li>
+                            <li class="flex items-center gap-3"><i class="fas fa-check text-mokee-wood"></i> Complete end-to-end design & installation support</li>
+                        </ul>
+                        <button onclick="openQuoteModal('Custom Furniture')" class="bg-mokee-charcoal dark:bg-mokee-ivory text-mokee-ivory dark:text-mokee-charcoal px-8 py-4 text-xs font-bold tracking-widest uppercase hover:opacity-90 transition-opacity">
+                            Start a Custom Project
+                        </button>
+                    </div>
+                    <div class="relative h-[420px] rounded-sm overflow-hidden reveal">
+                        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=800&auto=format&fit=crop" alt="Mokee Custom Craftsmanship" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Office & Commercial Section -->
+            <section id="commercial-section" class="py-24 px-6 sm:px-8 border-t border-black/5 dark:border-white/5">
+                <div class="max-w-7xl mx-auto">
+                    <div class="max-w-2xl mb-16 reveal">
+                        <span class="text-mokee-wood text-xs font-bold tracking-widest uppercase mb-2 block">Enterprise & Commercial</span>
+                        <h2 class="font-heading text-3xl sm:text-5xl font-extrabold mb-4 tracking-tight">Furniture for Spaces That Work.</h2>
+                        <p class="text-mokee-muted font-light leading-relaxed">From modern corporate headquarters to boutique hotels and reception lounges, Mokee delivers high-durability, beautifully designed furniture scaled for commercial implementation.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="p-6 glass-panel rounded-sm reveal">
+                            <i class="fas fa-building text-2xl text-mokee-terracotta mb-4"></i>
+                            <h3 class="font-heading font-bold text-lg mb-2">Corporate Offices</h3>
+                            <p class="text-xs text-mokee-muted font-light leading-relaxed">Ergonomic workstations, executive suites, and collaborative tables.</p>
+                        </div>
+                        <div class="p-6 glass-panel rounded-sm reveal">
+                            <i class="fas fa-hotel text-2xl text-mokee-terracotta mb-4"></i>
+                            <h3 class="font-heading font-bold text-lg mb-2">Hospitality & Hotels</h3>
+                            <p class="text-xs text-mokee-muted font-light leading-relaxed">Durable, elegant room furnishings and aesthetic public lounge seating.</p>
+                        </div>
+                        <div class="p-6 glass-panel rounded-sm reveal">
+                            <i class="fas fa-utensils text-2xl text-mokee-terracotta mb-4"></i>
+                            <h3 class="font-heading font-bold text-lg mb-2">Restaurants & Cafes</h3>
+                            <p class="text-xs text-mokee-muted font-light leading-relaxed">Custom dining tables, booths, and high-traffic seating fixtures.</p>
+                        </div>
+                        <div class="p-6 glass-panel rounded-sm reveal">
+                            <i class="fas fa-concierge-bell text-2xl text-mokee-terracotta mb-4"></i>
+                            <h3 class="font-heading font-bold text-lg mb-2">Reception Areas</h3>
+                            <p class="text-xs text-mokee-muted font-light leading-relaxed">Statement reception desks and welcoming guest seating configurations.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 text-center reveal">
+                        <button onclick="openQuoteModal('Commercial Project')" class="border border-mokee-charcoal dark:border-mokee-ivory px-8 py-4 text-xs font-bold tracking-widest uppercase hover:bg-mokee-charcoal hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">
+                            Discuss a Commercial Project
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quality & Craftsmanship Section -->
+            <section class="py-20 bg-mokee-charcoal text-mokee-ivory px-6 sm:px-8">
+                <div class="max-w-7xl mx-auto text-center reveal">
+                    <span class="text-mokee-terracotta text-xs font-bold tracking-widest uppercase mb-3 block">Crafted with Purpose</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold mb-6">Built with Purpose. Made to Last.</h2>
+                    <p class="max-w-2xl mx-auto text-gray-400 font-light text-sm sm:text-base leading-relaxed mb-12">
+                        At Mokee, design integrity is anchored in carefully selected natural timbers, durable stones, precision steel joinery, and refined finishes inspired by authentic Ethiopian earth tones.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                        <div class="border border-white/10 p-6 rounded-sm">
+                            <h3 class="font-heading font-bold text-base mb-2 text-mokee-sand">Natural Materiality</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed font-light">Sourcing durable wood species and natural textures that age gracefully over time.</p>
+                        </div>
+                        <div class="border border-white/10 p-6 rounded-sm">
+                            <h3 class="font-heading font-bold text-base mb-2 text-mokee-sand">Structural Integrity</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed font-light">Engineered frames built to withstand rigorous everyday residential and commercial use.</p>
+                        </div>
+                        <div class="border border-white/10 p-6 rounded-sm">
+                            <h3 class="font-heading font-bold text-base mb-2 text-mokee-sand">Architectural Restraint</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed font-light">Clean geometric lines focused on functional elegance rather than unnecessary ornamentation.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ================= COLLECTIONS PAGE ================= -->
+        <section id="collections-page" class="page-view hidden px-6 sm:px-8 py-12">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-10">
+                    <span class="text-mokee-terracotta text-xs font-bold tracking-widest uppercase mb-2 block">Catalog Overview</span>
+                    <h1 class="font-heading text-4xl sm:text-5xl font-extrabold mb-4">Furniture Collections</h1>
+                    <p class="text-mokee-muted font-light max-w-xl text-sm">Explore our catalog of modular and standalone pieces designed for residential comfort and enterprise functionality.</p>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="flex flex-wrap items-center gap-3 mb-10 pb-6 border-b border-black/10 dark:border-white/10">
+                    <button class="filter-btn active px-5 py-2 text-xs font-bold uppercase tracking-wider rounded-xs" data-filter="all">All</button>
+                    <button class="filter-btn px-5 py-2 text-xs font-bold uppercase tracking-wider rounded-xs" data-filter="living">Living Room</button>
+                    <button class="filter-btn px-5 py-2 text-xs font-bold uppercase tracking-wider rounded-xs" data-filter="bedroom">Bedroom</button>
+                    <button class="filter-btn px-5 py-2 text-xs font-bold uppercase tracking-wider rounded-xs" data-filter="dining">Dining</button>
+                    <button class="filter-btn px-5 py-2 text-xs font-bold uppercase tracking-wider rounded-xs" data-filter="office">Office</button>
+                    <button class="filter-btn px-5 py-2 text-xs font-bold uppercase tracking-wider rounded-xs" data-filter="kitchen">Kitchen</button>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="productGridContainer">
+                    
+                    <!-- Product Card 1 -->
+                    <div class="product-card glass-panel rounded-sm overflow-hidden flex flex-col hover-lift" data-category="living">
+                        <div class="relative h-64 overflow-hidden bg-neutral-900">
+                            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=600&auto=format&fit=crop" alt="Mokee Lounge Sofa Concept" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-mokee-charcoal text-mokee-ivory text-[9px] font-bold uppercase tracking-widest px-2 py-1">Living Room</span>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="font-heading font-bold text-lg mb-1">Architectural Modular Sofa</h3>
+                            <p class="text-xs text-mokee-muted font-light mb-4 leading-relaxed">Deep seating modular sofa upholstered in high-durability natural linen blend.</p>
+                            <div class="mt-auto pt-4 border-t border-black/5 dark:border-white/5 flex items-center justify-between">
+                                <span class="text-xs font-bold text-mokee-terracotta">Quotation Based</span>
+                                <button onclick="openQuoteModal('Architectural Modular Sofa')" class="text-xs font-bold uppercase tracking-wider hover:underline">Request Quote &rarr;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2 -->
+                    <div class="product-card glass-panel rounded-sm overflow-hidden flex flex-col hover-lift" data-category="dining">
+                        <div class="relative h-64 overflow-hidden bg-neutral-900">
+                            <img src="https://images.unsplash.com/photo-1615066390971-03e4e1c36ddf?q=80&w=600&auto=format&fit=crop" alt="Mokee Marble Dining Table" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-mokee-charcoal text-mokee-ivory text-[9px] font-bold uppercase tracking-widest px-2 py-1">Dining</span>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="font-heading font-bold text-lg mb-1">Minimalist Stone Dining Table</h3>
+                            <p class="text-xs text-mokee-muted font-light mb-4 leading-relaxed">Solid natural stone tabletop supported by reinforced timber cross-frames.</p>
+                            <div class="mt-auto pt-4 border-t border-black/5 dark:border-white/5 flex items-center justify-between">
+                                <span class="text-xs font-bold text-mokee-terracotta">Quotation Based</span>
+                                <button onclick="openQuoteModal('Minimalist Stone Dining Table')" class="text-xs font-bold uppercase tracking-wider hover:underline">Request Quote &rarr;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3 -->
+                    <div class="product-card glass-panel rounded-sm overflow-hidden flex flex-col hover-lift" data-category="office">
+                        <div class="relative h-64 overflow-hidden bg-neutral-900">
+                            <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=600&auto=format&fit=crop" alt="Mokee Executive Desk" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-mokee-charcoal text-mokee-ivory text-[9px] font-bold uppercase tracking-widest px-2 py-1">Office</span>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="font-heading font-bold text-lg mb-1">Executive Workspace Desk</h3>
+                            <p class="text-xs text-mokee-muted font-light mb-4 leading-relaxed">Ergonomic timber executive desk with integrated cable management systems.</p>
+                            <div class="mt-auto pt-4 border-t border-black/5 dark:border-white/5 flex items-center justify-between">
+                                <span class="text-xs font-bold text-mokee-terracotta">Quotation Based</span>
+                                <button onclick="openQuoteModal('Executive Workspace Desk')" class="text-xs font-bold uppercase tracking-wider hover:underline">Request Quote &rarr;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 4 -->
+                    <div class="product-card glass-panel rounded-sm overflow-hidden flex flex-col hover-lift" data-category="bedroom">
+                        <div class="relative h-64 overflow-hidden bg-neutral-900">
+                            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=600&auto=format&fit=crop" alt="Mokee Low-Profile Bed Frame" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-mokee-charcoal text-mokee-ivory text-[9px] font-bold uppercase tracking-widest px-2 py-1">Bedroom</span>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="font-heading font-bold text-lg mb-1">Low-Profile Timber Bed Frame</h3>
+                            <p class="text-xs text-mokee-muted font-light mb-4 leading-relaxed">Minimalist solid wood bed structure with integrated floating nightstands.</p>
+                            <div class="mt-auto pt-4 border-t border-black/5 dark:border-white/5 flex items-center justify-between">
+                                <span class="text-xs font-bold text-mokee-terracotta">Quotation Based</span>
+                                <button onclick="openQuoteModal('Low-Profile Timber Bed Frame')" class="text-xs font-bold uppercase tracking-wider hover:underline">Request Quote &rarr;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 5 -->
+                    <div class="product-card glass-panel rounded-sm overflow-hidden flex flex-col hover-lift" data-category="kitchen">
+                        <div class="relative h-64 overflow-hidden bg-neutral-900">
+                            <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=600&auto=format&fit=crop" alt="Mokee Kitchen Island" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-mokee-charcoal text-mokee-ivory text-[9px] font-bold uppercase tracking-widest px-2 py-1">Kitchen</span>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="font-heading font-bold text-lg mb-1">Bespoke Timber Kitchen Island</h3>
+                            <p class="text-xs text-mokee-muted font-light mb-4 leading-relaxed">Multi-functional kitchen island featuring solid wood storage drawers and stone counter.</p>
+                            <div class="mt-auto pt-4 border-t border-black/5 dark:border-white/5 flex items-center justify-between">
+                                <span class="text-xs font-bold text-mokee-terracotta">Quotation Based</span>
+                                <button onclick="openQuoteModal('Bespoke Timber Kitchen Island')" class="text-xs font-bold uppercase tracking-wider hover:underline">Request Quote &rarr;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ABOUT PAGE ================= -->
+        <section id="about-page" class="page-view hidden px-6 sm:px-8 py-16">
+            <div class="max-w-5xl mx-auto">
+                <div class="mb-12 text-center reveal">
+                    <span class="text-mokee-terracotta text-xs font-bold tracking-widest uppercase mb-2 block">Our Philosophy</span>
+                    <h1 class="font-heading text-4xl sm:text-5xl font-extrabold mb-6">About Mokee Furniture</h1>
+                    <p class="text-mokee-muted leading-relaxed font-light text-base max-w-2xl mx-auto">
+                        Mokee Furniture designs and produces refined, durable furniture systems for residential homes, corporate offices, and commercial projects.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+                    <div class="reveal">
+                        <h2 class="font-heading text-2xl font-bold mb-4">Design Driven by Purpose</h2>
+                        <p class="text-mokee-muted text-sm leading-relaxed font-light mb-4">
+                            We believe furniture should seamlessly integrate into human activity. Our design approach balances minimalist aesthetic warmth with structural reliability.
+                        </p>
+                        <p class="text-mokee-muted text-sm leading-relaxed font-light">
+                            Whether creating a single custom statement piece for a residential room or supplying an entire enterprise office floor, Mokee maintains strict material selection standards and detail-focused craftsmanship.
+                        </p>
+                    </div>
+                    <div class="h-80 rounded-sm overflow-hidden glass-panel reveal">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop" alt="Mokee Craftsmanship Studio Concept" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="p-8 glass-panel rounded-sm text-center reveal">
+                    <h3 class="font-heading font-bold text-xl mb-3">Residential & Commercial Capability</h3>
+                    <p class="text-xs text-mokee-muted max-w-xl mx-auto font-light leading-relaxed mb-6">
+                        Contact our design team to discuss spatial requirements, material specifications, or custom quotation proposals.
+                    </p>
+                    <button onclick="openQuoteModal()" class="bg-mokee-charcoal dark:bg-mokee-ivory text-mokee-ivory dark:text-mokee-charcoal px-8 py-3 text-xs font-bold tracking-widest uppercase">
+                        Get in Touch
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-20 border-t border-black/10 dark:border-white/10 bg-mokee-sand/10 dark:bg-black/20">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <span class="font-heading font-extrabold text-2xl tracking-[0.2em] uppercase block mb-4">MOKEE</span>
+                    <p class="text-xs text-mokee-muted font-light max-w-sm leading-relaxed mb-6">
+                        Modern furniture designed for homes, offices, and commercial spaces. Thoughtful craftsmanship and architectural restraint.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-heading font-bold text-xs uppercase tracking-widest mb-4">Navigation</h4>
+                    <ul class="space-y-2 text-xs text-mokee-muted font-light">
+                        <li><button onclick="navigateTo('home')" class="hover:text-mokee-terracotta">Home</button></li>
+                        <li><button onclick="navigateTo('collections')" class="hover:text-mokee-terracotta">Collections</button></li>
+                        <li><button onclick="scrollToSection('custom-section')" class="hover:text-mokee-terracotta">Custom Furniture</button></li>
+                        <li><button onclick="scrollToSection('commercial-section')" class="hover:text-mokee-terracotta">Commercial</button></li>
+                        <li><button onclick="navigateTo('about')" class="hover:text-mokee-terracotta">About Us</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading font-bold text-xs uppercase tracking-widest mb-4">Contact & Quote</h4>
+                    <p class="text-xs text-mokee-muted font-light mb-4">Ready to start a residential or commercial project?</p>
+                    <button onclick="openQuoteModal()" class="bg-mokee-terracotta text-white px-4 py-2 text-[10px] font-bold uppercase tracking-widest">
+                        Request a Quote
+                    </button>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-black/5 dark:border-white/5 text-center text-xs text-mokee-muted font-light flex flex-col sm:flex-row justify-between items-center">
+                <p>&copy; 2026 Mokee Furniture. All rights reserved.</p>
+                <p class="mt-2 sm:mt-0">Modern furniture. Thoughtful design.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- REQUEST A QUOTE MODAL -->
+    <div id="quoteModal" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeQuoteModal()"></div>
+        <div class="relative w-full max-w-xl mx-4 glass-panel bg-mokee-ivory dark:bg-neutral-900 p-8 rounded-sm shadow-2xl max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuoteModal()" class="absolute top-4 right-4 text-lg hover:text-mokee-terracotta"><i class="fas fa-times"></i></button>
+            
+            <span class="text-mokee-terracotta text-[10px] font-bold tracking-widest uppercase block mb-1">MOKEE FURNITURE</span>
+            <h2 class="font-heading text-2xl font-extrabold mb-2">Request a Quote</h2>
+            <p class="text-xs text-mokee-muted font-light mb-6">Submit your project details and our design team will contact you directly.</p>
+
+            <form onsubmit="handleQuoteSubmit(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold uppercase tracking-wider mb-1">Your Name</label>
+                    <input type="text" required placeholder="Full Name" class="w-full p-3 bg-transparent border border-black/10 dark:border-white/10 rounded-xs focus:outline-none focus:border-mokee-terracotta">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold uppercase tracking-wider mb-1">Phone Number</label>
+                        <input type="tel" required placeholder="+251..." class="w-full p-3 bg-transparent border border-black/10 dark:border-white/10 rounded-xs focus:outline-none focus:border-mokee-terracotta">
+                    </div>
+                    <div>
+                        <label class="block font-bold uppercase tracking-wider mb-1">Email Address</label>
+                        <input type="email" required placeholder="email@domain.com" class="w-full p-3 bg-transparent border border-black/10 dark:border-white/10 rounded-xs focus:outline-none focus:border-mokee-terracotta">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold uppercase tracking-wider mb-1">Project Type</label>
+                        <select id="projectTypeSelect" class="w-full p-3 bg-mokee-ivory dark:bg-neutral-800 border border-black/10 dark:border-white/10 rounded-xs focus:outline-none focus:border-mokee-terracotta">
+                            <option value="Residential">Residential (Home)</option>
+                            <option value="Office">Corporate / Office</option>
+                            <option value="Commercial">Commercial / Hospitality</option>
+                            <option value="Custom">Custom Made-to-Order</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold uppercase tracking-wider mb-1">Furniture Category</label>
+                        <input type="text" id="categoryInput" placeholder="e.g. Sofa, Office Desks, Full Set" class="w-full p-3 bg-transparent border border-black/10 dark:border-white/10 rounded-xs focus:outline-none focus:border-mokee-terracotta">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold uppercase tracking-wider mb-1">Project Details & Dimensions</label>
+                    <textarea rows="4" placeholder="Describe your spatial requirements, preferred materials, or specific furniture needs..." class="w-full p-3 bg-transparent border border-black/10 dark:border-white/10 rounded-xs focus:outline-none focus:border-mokee-terracotta"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-mokee-charcoal dark:bg-mokee-ivory text-mokee-ivory dark:text-mokee-charcoal py-4 font-bold tracking-widest uppercase hover:opacity-90 transition-opacity">
+                    Submit Quote Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT CONTROLLER -->
+    <script>
+        // SPA View Router Navigation
+        window.navigateTo = (pageId, preFilterCategory = null) => {
+            document.querySelectorAll('.page-view').forEach(view => view.classList.add('hidden'));
+            const target = document.getElementById(pageId + '-page');
+            if (target) {
+                target.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('font-bold', 'text-mokee-terracotta'));
+            document.querySelectorAll(`.nav-link[data-page="${pageId}"]`).forEach(link => link.classList.add('font-bold', 'text-mokee-terracotta'));
+
+            if (pageId === 'collections' && preFilterCategory) {
+                const filterBtn = document.querySelector(`.filter-btn[data-filter="${preFilterCategory}"]`);
+                if (filterBtn) filterBtn.click();
+            }
+        };
+
+        window.scrollToSection = (sectionId) => {
+            navigateTo('home');
+            setTimeout(() => {
+                const elem = document.getElementById(sectionId);
+                if (elem) elem.scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        };
+
+        // Theme Switcher Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const body = document.body;
+            const themeToggleBtn = document.getElementById('themeToggle');
+            const themeToggleMobile = document.getElementById('themeToggleMobile');
+            const themeIcon = document.getElementById('themeIcon');
+            const themeIconMobile = document.getElementById('themeIconMobile');
+
+            let isDark = localStorage.getItem('mokee-theme') === 'dark';
+
+            const applyTheme = () => {
+                if (isDark) {
+                    body.classList.add('dark-mode');
+                    themeIcon?.classList.replace('fa-moon', 'fa-sun');
+                    themeIconMobile?.classList.replace('fa-moon', 'fa-sun');
+                } else {
+                    body.classList.remove('dark-mode');
+                    themeIcon?.classList.replace('fa-sun', 'fa-moon');
+                    themeIconMobile?.classList.replace('fa-sun', 'fa-moon');
+                }
+            };
+
+            const toggle = () => {
+                isDark = !isDark;
+                localStorage.setItem('mokee-theme', isDark ? 'dark' : 'light');
+                applyTheme();
+            };
+
+            themeToggleBtn?.addEventListener('click', toggle);
+            themeToggleMobile?.addEventListener('click', toggle);
+            applyTheme();
+
+            // Mobile Navigation Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            window.toggleMobileMenu = () => mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn?.addEventListener('click', toggleMobileMenu);
+
+            // Catalog Category Filters
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const productCards = document.querySelectorAll('.product-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const filter = btn.getAttribute('data-filter');
+
+                    productCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        if (filter === 'all' || category === filter) {
+                            card.classList.remove('hide-item');
+                        } else {
+                            card.classList.add('hide-item');
+                        }
+                    });
+                });
+            });
+
+            // Scroll Reveal Observer
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+            reveals.forEach(r => observer.observe(r));
+        });
+
+        // Quote Modal Controllers
+        const quoteModal = document.getElementById('quoteModal');
+        window.openQuoteModal = (presetCategory = '') => {
+            if (presetCategory) {
+                const categoryInput = document.getElementById('categoryInput');
+                if (categoryInput) categoryInput.value = presetCategory;
+            }
+            quoteModal.classList.remove('opacity-0', 'pointer-events-none');
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.closeQuoteModal = () => {
+            quoteModal.classList.add('opacity-0', 'pointer-events-none');
+            document.body.style.overflow = '';
+        };
+
+        window.handleQuoteSubmit = (e) => {
+            e.preventDefault();
+            alert('Thank you for your inquiry. A Mokee Furniture representative will review your project details and get back to you shortly.');
+            closeQuoteModal();
+        };
+    </script>
+</body>
+</html>
